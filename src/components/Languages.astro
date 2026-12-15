@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import Button from "./Button.astro";
+import FutureLink from "./FutureLink.astro";
+import LangName from "./LangName.astro";
+import { LANGUAGES, MAIN_PHONE, mailto } from "../data/site";
+---
+<Section id="languages" class="languages block">
+  <div class="container">
+    <div class="block__head">
+      <h2 class="block__title">Мови</h2>
+      <p class="block__intro">Англійська, польська, німецька, італійська, чеська і французька. Оберіть мову — і напишіть або подзвоніть щодо свого курсу.</p>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Оберіть мову" data-switch>
+      {LANGUAGES.map((l, i) => (
+        <button type="button" class:list={["lang-switch__btn", { "is-accent": l.accent }]} aria-pressed={i === 0 ? "true" : "false"} aria-controls={`lang-${l.code}`} data-pick={l.code}>
+          {l.uk}
+        </button>
+      ))}
+    </div>
+    <div class="lang-panels">
+      {LANGUAGES.map((l) => (
+        <article class="lang-panel" id={`lang-${l.code}`} data-panel={l.code} aria-label={l.uk}>
+          <p class:list={["lang-panel__giant", { "is-accent": l.accent }]}><LangName lang={l} /></p>
+          <div class="lang-panel__body">
+            <div class="lang-panel__text">
+              <h3 class="lang-panel__title">Курс {l.gen} мови</h3>
+              <p>Міні-група 2–8 осіб за рівнем, два заняття на тиждень по 90 хвилин. Або індивідуально — за гнучким графіком, вдома чи в офісі.</p>
+              <p class="muted">Знаєте свій рівень — скажіть про нього, коли телефонуєте або пишете.</p>
+            </div>
+            <div class="lang-panel__actions">
+              <Button href={MAIN_PHONE.href} icon="phone" rec="R-002">Подзвонити</Button>
+              <Button href={mailto(`Курс ${l.gen} мови`)} variant="secondary" icon="mail">Написати щодо курсу</Button>
+              <FutureLink>Детальніше про курс</FutureLink>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,9 @@
+---
+// Fact row: large figure in the display face + plain explanation.
+interface Props { figure: string; word?: boolean; }
+const { figure, word } = Astro.props;
+---
+<div class:list={["fact", { "fact--word": word }]}>
+  <dt class="fact__figure">{figure}</dt>
+  <dd class="fact__text"><slot /></dd>
+</div>

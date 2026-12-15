@@ -1,0 +1,20 @@
+---
+// Link styled as a button. variant: primary (red), secondary (ink outline), inverse (white on red blocks).
+import Icon from "./Icon.astro";
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "inverse";
+  icon?: "phone" | "mail" | "pin" | "arrow";
+  iconEnd?: "arrow";
+  rec?: string;
+  class?: string;
+  wide?: boolean;
+  [key: `data-${string}`]: string | undefined;
+}
+const { href, variant = "primary", icon, iconEnd, rec, class: cls, wide, ...rest } = Astro.props;
+---
+<a href={href} class:list={["btn", `btn--${variant}`, { "btn--wide": wide }, cls]} data-rec={rec} {...rest}>
+  {icon && <Icon name={icon} />}
+  <span><slot /></span>
+  {iconEnd && <span class="btn__end"><Icon name={iconEnd} /></span>}
+</a>

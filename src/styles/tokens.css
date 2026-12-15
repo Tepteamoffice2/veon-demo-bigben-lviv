@@ -1,0 +1,71 @@
+/* Hallmark · shape: asymmetric type-led single page, 7 anchored sections · genre: modern-minimal · theme: custom · job: book · idea: "Мова — сама собі вітрина: кожна мова показана своїми літерами, а цегляно-червоний Big Ben веде до однієї дії — подзвонити" · vibe: "printed, clear, warm brick on white"
+ * paper: #FFFFFF · accent: #A03636 · display: Piazzolla · body: Golos Text · hero: H1 left over 7 columns with one sentence, call and choose-language actions; right column of six language self-names as anchors, Polski in red; goal sentence «Мені потрібно…» below · nav: fixed bar, logo to top, 6 anchors, phone tel: right; mobile call icon + full-screen menu · footer: light surface, contacts, anchors, future pages · imagery: none (client logo only) · signature: giant self-name of the chosen language written left to right in #languages, red diacritics
+ * axes: light/roman-serif/warm · surface: absolute · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, no client photos — type of the languages themselves carries the page, red #poland block adds mass */
+/* Hallmark · waive 7b · --color-bg, --color-accent-ink, --color-focus-on-accent = #FFFFFF · approved concept.md palette: white paper is the "new version" against the grey 2012 site, white is the only legible ink on #A03636 (6.83:1) */
+/* Hallmark · answer F4 · filled recipes: primary call (one per block), inverse = the same call on the red #poland block, icon-btn and action bar = the same call on 390 · one action only (call), not competing primaries */
+/* Hallmark · waive 77 · #contacts at 1440: two phone numbers set in Piazzolla 600 at 88px are the statement of the block · concept.md: «номери телефонів як головне зображення блоку», no photos exist to add a visual */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour */
+  --color-bg: #FFFFFF;
+  --color-surface: #F1F1F3;
+  --color-text: #1E1D22;
+  --color-muted: #5E5C64;
+  --color-accent: #A03636;
+  --color-accent-deep: #7E2A2B;
+  --color-accent-ink: #FFFFFF;
+  --color-on-accent-muted: #F7E3E3;
+  --color-line: #D6D5DA;
+  --color-focus: #1E1D22;
+  --color-focus-on-accent: #FFFFFF;
+
+  /* type */
+  --font-display: "Piazzolla Variable", "Piazzolla fallback", Georgia, serif;
+  --font-body: "Golos Text Variable", "Golos fallback", Arial, sans-serif;
+  --fs-small: 0.9375rem;                                   /* 15 */
+  --fs-body: 1.125rem;                                     /* 18 */
+  --fs-lead: clamp(1.0625rem, 0.95rem + 0.6vw, 1.4375rem); /* 17–23 */
+  --fs-h3: 1.4375rem;                                      /* 23 */
+  --fs-h2: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);        /* 34–56 */
+  --fs-h1: clamp(2.5rem, 1.55rem + 4.1vw, 5.5rem);         /* 40–88 */
+  --fs-name: clamp(2rem, 1.2rem + 2.2vw, 3.5rem);          /* 32–56 language self-names */
+  --fs-giant: clamp(3.25rem, 0.5rem + 17.5vw, 11.5rem);    /* ~64–184 */
+  --lh-body: 1.55;
+  --lh-head: 1.08;
+
+  /* space (8 base) */
+  --s-1: 0.5rem;  --s-2: 1rem;  --s-3: 1.5rem;  --s-4: 2rem;
+  --s-6: 3rem;    --s-8: 4rem;  --s-12: 6rem;   --s-18: 9rem;
+  --section-gap: clamp(5rem, 2.4rem + 7vw, 9rem);          /* 80–144 */
+  --space: clamp(1.25rem, 5vw, 4rem);                      /* side gutters 20–64 */
+  --gutter: 1.5rem;
+  --container: 1320px;
+
+  /* shape */
+  --radius: 2px;
+  --border: 1.5px;
+  --header-h: 72px;
+  --btn-h: 52px;
+  --tap: 48px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 480ms;
+  --dur-fast: 180ms;
+}
+@media (max-width: 47.99em) {
+  :root { --header-h: 60px; --btn-h: 56px; --fs-body: 1.0625rem; }
+}
+/* Metric fallbacks while the self-hosted faces load (font-display: swap). */
+@font-face { font-family: "Piazzolla fallback"; src: local("Georgia"); size-adjust: 97%; ascent-override: 96%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Golos fallback"; src: local("Arial"); size-adjust: 102%; ascent-override: 94%; descent-override: 24%; line-gap-override: 0%; }
+/* Self-hosted variable faces (@fontsource-variable, SIL OFL 1.1): only the cyrillic, latin and latin-ext subsets; font-display: swap. */
+@font-face { font-family: "Piazzolla Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("../../node_modules/@fontsource-variable/piazzolla/files/piazzolla-cyrillic-opsz-normal.woff2") format("woff2-variations"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Piazzolla Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("../../node_modules/@fontsource-variable/piazzolla/files/piazzolla-latin-ext-opsz-normal.woff2") format("woff2-variations"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Piazzolla Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("../../node_modules/@fontsource-variable/piazzolla/files/piazzolla-latin-opsz-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Piazzolla Variable"; font-style: italic; font-display: swap; font-weight: 100 900; src: url("../../node_modules/@fontsource-variable/piazzolla/files/piazzolla-latin-ext-wght-italic.woff2") format("woff2-variations"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Piazzolla Variable"; font-style: italic; font-display: swap; font-weight: 100 900; src: url("../../node_modules/@fontsource-variable/piazzolla/files/piazzolla-latin-wght-italic.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Golos Text Variable"; font-style: normal; font-display: swap; font-weight: 400 900; src: url("../../node_modules/@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Golos Text Variable"; font-style: normal; font-display: swap; font-weight: 400 900; src: url("../../node_modules/@fontsource-variable/golos-text/files/golos-text-latin-ext-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Golos Text Variable"; font-style: normal; font-display: swap; font-weight: 400 900; src: url("../../node_modules/@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }

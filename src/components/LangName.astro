@@ -1,0 +1,7 @@
+---
+// Self-name of a language with its special letters marked (red via CSS).
+import type { Language } from "../data/site";
+interface Props { lang: Language; }
+const { lang } = Astro.props;
+---
+<span lang={lang.code}>{lang.parts.map((p) => (p.mark ? <span class="mark">{p.text}</span> : p.text))}</span>

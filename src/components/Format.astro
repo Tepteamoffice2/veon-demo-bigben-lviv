@@ -1,0 +1,38 @@
+---
+import Section from "./Section.astro";
+import Fact from "./Fact.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { MAIN_PHONE } from "../data/site";
+const levels = [1, 2, 3, 4, 5, 6];
+---
+<Section id="format" class="format block">
+  <div class="container">
+    <div class="block__head">
+      <h2 class="block__title">Як проходить навчання</h2>
+    </div>
+    <dl class="facts">
+      <Fact figure="2–8">осіб у міні-групі; групи формуються за рівнем</Fact>
+      <Fact figure="2 × 90">хвилин на тиждень: два заняття по півтори години</Fact>
+      <Fact figure="6 × 3">шість навчальних рівнів, кожен триває три місяці</Fact>
+      <Fact figure="Індивідуально" word>гнучкий графік, вдома або в офісі</Fact>
+    </dl>
+    <figure class="track" data-track>
+      <ol class="track__list">
+        {levels.map((n) => (
+          <li class="track__step" style={`--i:${n - 1}`}>
+            <span class="track__bar" aria-hidden="true"></span>
+            <span class="track__label">Рівень {n}</span>
+            <span class="track__time">3 місяці</span>
+          </li>
+        ))}
+      </ol>
+      <figcaption class="muted">Шість рівнів по три місяці — увесь шлях курсу.</figcaption>
+    </figure>
+    <div class="format__price">
+      <p>Вартість навчання уточнюйте за телефоном.</p>
+      <a class="link link--strong" href={MAIN_PHONE.href} data-rec="R-002"><Icon name="phone" size={18} /><span>{MAIN_PHONE.label}</span></a>
+      <FutureLink>Вартість навчання</FutureLink>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,30 @@
+---
+import Section from "./Section.astro";
+import Button from "./Button.astro";
+import FutureLink from "./FutureLink.astro";
+import { MAIN_PHONE, mailto } from "../data/site";
+---
+<Section id="kids" class="kids block">
+  <div class="container kids__grid">
+    <div class="kids__head">
+      <h2 class="block__title">Дітям</h2>
+      <p class="kids__name">«Пташенята»</p>
+      <p class="kids__sub">Дошкільна підготовка для дітей <span class="nowrap">3–6 років</span>.</p>
+    </div>
+    <div class="kids__body">
+      <dl class="kids__facts">
+        <div><dt>Вік</dt><dd class="nowrap">3–6 років</dd></div>
+        <div><dt>Група</dt><dd>12–15 дітей</dd></div>
+        <div><dt>Час</dt><dd>ранковий, денний або вечірній</dd></div>
+        <div><dt>Навчальний рік</dt><dd>1 вересня – 1 червня</dd></div>
+      </dl>
+      <p class="kids__subjects">Читання, письмо, математика, логіка, музика, заняття з логопедом, творча майстерня та іноземна мова — англійська, польська або німецька.</p>
+      <p class="muted">Польська для дітей від 4 років: <a class="link" href="#poland">дивіться розділ про Польщу</a>. Розклад і місце занять уточнюйте за телефоном.</p>
+      <div class="kids__actions">
+        <Button href={MAIN_PHONE.href} icon="phone" rec="R-002">Подзвонити {MAIN_PHONE.label}</Button>
+        <a class="link link--strong" href={mailto("Дошкільна підготовка")}>Написати</a>
+        <FutureLink>Про дошкільну підготовку</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>

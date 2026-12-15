@@ -1,0 +1,29 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { PHONES, EMAIL, ADDRESS, MAP_URL, mailto } from "../data/site";
+---
+<Section id="contacts" class="contacts block">
+  <div class="container contacts__grid">
+    <div class="contacts__head">
+      <h2 class="block__title">Контакти</h2>
+      <p class="contacts__hint">Що сказати під час дзвінка: мову, рівень (якщо знаєте) і зручний для вас час.</p>
+    </div>
+    <div class="contacts__body">
+      <ul class="contacts__phones" data-rec="R-002">
+        {PHONES.map((p) => <li><a class="contacts__phone" href={p.href}>{p.label}<span class="visually-hidden">;</span></a></li>)}
+      </ul>
+      <div class="contacts__rows">
+        <div class="contacts__row" data-rec="R-009">
+          <p class="contacts__label">Адреса</p>
+          <p class="contacts__value">м. Львів, {ADDRESS}</p>
+          <a class="link link--strong" href={MAP_URL} target="_blank" rel="noopener"><Icon name="pin" size={18} /><span>Прокласти маршрут</span></a>
+        </div>
+        <div class="contacts__row" data-rec="R-002">
+          <p class="contacts__label">E-mail</p>
+          <p class="contacts__value"><a class="link" href={mailto("Навчання в Big Ben")}>{EMAIL}</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>

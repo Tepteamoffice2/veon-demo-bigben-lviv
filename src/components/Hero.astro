@@ -1,0 +1,38 @@
+---
+import Section from "./Section.astro";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import LangName from "./LangName.astro";
+import { LANGUAGES, MAIN_PHONE, ADDRESS, MAP_URL } from "../data/site";
+---
+<Section id="hero" class="hero" rec="R-003">
+  <div class="container hero__grid">
+    <div class="hero__main">
+      <h1 class="hero__title">Курси іноземних мов у&nbsp;Львові</h1>
+      <p class="hero__lead">Шість мов, міні-групи 2–8 осіб та індивідуальні заняття.</p>
+      <div class="hero__actions" data-rec="S-R004">
+        <Button href={MAIN_PHONE.href} icon="phone" rec="R-001,R-002" class="hero__call">Подзвонити {MAIN_PHONE.label}</Button>
+        <Button href="#languages" variant="secondary" iconEnd="arrow">Обрати мову</Button>
+      </div>
+      <a class="hero__address link" href={MAP_URL} target="_blank" rel="noopener" data-rec="R-009">
+        <Icon name="pin" size={18} /><span>{ADDRESS}, Львів</span>
+      </a>
+    </div>
+    <ul class="hero__names" aria-label="Мови курсів">
+      {LANGUAGES.map((l, i) => (
+        <li style={`--i:${i}`}>
+          <a class:list={["hero__name", { "hero__name--accent": l.accent }]} href={`#lang-${l.code}`} data-pick={l.code} aria-label={`${l.uk}: ${l.self}`}>
+            <LangName lang={l} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="hero__goals">
+      <span class="hero__goals-lead">Мені потрібно</span>
+      <a class="link" href="#poland">поїхати до Польщі</a><span class="hero__sep">, </span>
+      <a class="link" href="#languages">вивчити мову</a><span class="hero__sep">, </span>
+      <a class="link" href="#kids">заняття для дитини</a><span class="hero__sep"> або </span>
+      <a class="link" href="#services">іспит, переклад чи навчання для компанії</a>
+    </p>
+  </div>
+</Section>

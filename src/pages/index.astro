@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Languages from "../components/Languages.astro";
+import Poland from "../components/Poland.astro";
+import Format from "../components/Format.astro";
+import Services from "../components/Services.astro";
+import Kids from "../components/Kids.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import ActionBar from "../components/ActionBar.astro";
+import { PHONES, EMAIL } from "../data/site";
+
+const title = "Курси іноземних мов у Львові — Big Ben: польська, англійська";
+const description = "Англійська, польська, німецька, італійська, чеська, французька у Львові: міні-групи 2–8 осіб, індивідуально, Карта поляка, IELTS/TOEFL, переклади.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LanguageSchool",
+  name: "Big Ben",
+  description: "Курси іноземних мов у Львові",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Максимовича, 2", addressLocality: "Львів", addressCountry: "UA" },
+  telephone: PHONES.map((p) => p.href.replace("tel:", "")),
+  email: EMAIL,
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Languages />
+  <Poland />
+  <Format />
+  <Services />
+  <Kids />
+  <Contacts />
+  <Footer slot="footer" />
+  <ActionBar slot="footer" />
+</Base>

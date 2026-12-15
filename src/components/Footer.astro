@@ -1,0 +1,29 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { NAV, PHONES, EMAIL, ADDRESS, mailto } from "../data/site";
+const future = ["Курси мов", "Карта поляка", "IELTS і TOEFL", "Переклади", "Корпоративне навчання", "Дошкільна підготовка", "Політика конфіденційності"];
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <p class="site-footer__name">Big Ben</p>
+      <p class="muted">Курси іноземних мов у Львові</p>
+      <address class="site-footer__contacts">
+        <span>м. Львів, {ADDRESS}</span>
+        {PHONES.map((p) => <a class="link" href={p.href}>{p.label}<span class="visually-hidden">;</span></a>)}
+        <a class="link" href={mailto("Навчання в Big Ben")}>{EMAIL}</a>
+      </address>
+    </div>
+    <nav class="site-footer__nav" id="footer-nav" aria-label="Розділи у підвалі">
+      <p class="site-footer__heading">На цій сторінці</p>
+      <ul>{NAV.map((item) => <li><a class="link" href={item.href}>{item.label}</a></li>)}</ul>
+    </nav>
+    <div class="site-footer__nav">
+      <p class="site-footer__heading">Розділи сайту</p>
+      <ul>{future.map((f) => <li><FutureLink>{f}</FutureLink></li>)}</ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p class="muted">© Big Ben</p>
+  </div>
+</footer>

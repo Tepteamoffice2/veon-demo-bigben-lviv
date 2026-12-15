@@ -1,0 +1,51 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { NAV, MAIN_PHONE, mailto } from "../data/site";
+---
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <div class="site-header__brand">
+      <Logo />
+      <span class="site-header__caption">Курси іноземних мов у Львові</span>
+    </div>
+    <nav class="site-nav" aria-label="Розділи головної" data-rec="R-003">
+      <ul class="site-nav__list">
+        {NAV.map((item) => <li><a class="site-nav__link" href={item.href} data-nav>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="site-header__phone" href={MAIN_PHONE.href} data-rec="R-002">
+      <Icon name="phone" size={18} />
+      <span>{MAIN_PHONE.label}</span>
+    </a>
+    <div class="site-header__mobile" data-rec="R-001">
+      <a class="icon-btn icon-btn--accent" href={MAIN_PHONE.href} aria-label={`Подзвонити ${MAIN_PHONE.label}`}>
+        <Icon name="phone" size={22} />
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+        <Icon name="menu" size={22} />
+        <span>Меню</span>
+      </button>
+      <a class="menu-btn menu-btn--nojs" href="#footer-nav">
+        <Icon name="menu" size={22} />
+        <span>Меню</span>
+      </a>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Меню" hidden data-menu>
+    <div class="mobile-menu__top">
+      <span class="mobile-menu__title">Big Ben</span>
+      <button class="menu-btn" type="button" data-menu-close>
+        <Icon name="close" size={22} />
+        <span>Закрити</span>
+      </button>
+    </div>
+    <ul class="mobile-menu__list">
+      {NAV.map((item) => <li><a class="mobile-menu__link" href={item.href}>{item.label}</a></li>)}
+    </ul>
+    <div class="mobile-menu__actions">
+      <a class="btn btn--primary btn--wide" href={MAIN_PHONE.href}><Icon name="phone" /><span class="nowrap">Подзвонити {MAIN_PHONE.label}</span></a>
+      <a class="btn btn--secondary btn--wide" href={mailto("Навчання в Big Ben")}><Icon name="mail" /><span>Написати листа</span></a>
+    </div>
+  </div>
+</header>

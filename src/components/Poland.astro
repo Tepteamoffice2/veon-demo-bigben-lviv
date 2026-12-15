@@ -1,0 +1,36 @@
+---
+import Section from "./Section.astro";
+import Button from "./Button.astro";
+import FutureLink from "./FutureLink.astro";
+import { MAIN_PHONE, mailto } from "../data/site";
+---
+<Section id="poland" class="poland" rec="R-003">
+  <div class="container poland__inner">
+    <div class="poland__head">
+      <h2 class="block__title">Польська і Польща</h2>
+      <p class="poland__karta" lang="pl">Karta Polaka</p>
+    </div>
+    <div class="poland__cols">
+      <div class="poland__col">
+        <h3 class="poland__h3">Дорослим</h3>
+        <ul class="poland__list">
+          <li>Підготовка до співбесіди на Карту поляка</li>
+          <li>Допомога з документами для навчання в Польщі</li>
+          <li>Консультації з питань навчання за кордоном</li>
+        </ul>
+      </div>
+      <div class="poland__col">
+        <h3 class="poland__h3">Дітям від 4 років</h3>
+        <ul class="poland__list">
+          <li>Польська мова, література і культура</li>
+          <li>З перспективою вступу до польських шкіл у Львові</li>
+        </ul>
+      </div>
+    </div>
+    <div class="poland__actions">
+      <Button href={MAIN_PHONE.href} variant="inverse" icon="phone" rec="R-002">Подзвонити {MAIN_PHONE.label}</Button>
+      <a class="link link--inverse" href={mailto("Карта поляка")}>Написати щодо Карти поляка</a>
+      <FutureLink class="future-link--inverse">Про Карту поляка</FutureLink>
+    </div>
+  </div>
+</Section>

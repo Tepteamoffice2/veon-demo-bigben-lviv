@@ -1,0 +1,39 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { mailto } from "../data/site";
+---
+<Section id="services" class="services block" rec="R-003">
+  <div class="container">
+    <div class="block__head">
+      <h2 class="block__title">Іспити, переклади, для компаній</h2>
+    </div>
+    <div class="services__grid">
+      <div class="service service--wide">
+        <h3 class="service__title">Переклади</h3>
+        <p class="service__flow">Усні, письмові й синхронні переклади, переклад відео та аудіо, ділові документи — і нотаріальне завірення документів.</p>
+        <div class="service__actions">
+          <a class="link link--strong" href={mailto("Переклад")}><Icon name="mail" size={18} /><span>Надіслати запит на переклад</span></a>
+          <FutureLink>Про переклади</FutureLink>
+        </div>
+      </div>
+      <div class="service">
+        <h3 class="service__title">IELTS і TOEFL</h3>
+        <p>Підготовка до іспитів і реєстрація на них.</p>
+        <div class="service__actions">
+          <a class="link link--strong" href={mailto("IELTS / TOEFL")}><Icon name="mail" size={18} /><span>Написати щодо іспиту</span></a>
+          <FutureLink>Про IELTS і TOEFL</FutureLink>
+        </div>
+      </div>
+      <div class="service">
+        <h3 class="service__title">Для компаній</h3>
+        <p>Загальний і діловий курс, програма під галузь компанії, заняття в офісі.</p>
+        <div class="service__actions">
+          <a class="link link--strong" href={mailto("Корпоративне навчання")}><Icon name="mail" size={18} /><span>Написати щодо навчання</span></a>
+          <FutureLink>Про корпоративне навчання</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>

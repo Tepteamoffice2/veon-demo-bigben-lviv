@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+import { MAIN_PHONE, mailto } from "../data/site";
+---
+<div class="action-bar" data-action-bar data-rec="R-001" aria-label="Швидкий зв'язок" role="region">
+  <a class="action-bar__btn action-bar__btn--call" href={MAIN_PHONE.href}><Icon name="phone" /><span>Подзвонити</span></a>
+  <a class="action-bar__btn" href={mailto("Навчання в Big Ben")}><Icon name="mail" /><span>Написати</span></a>
+</div>
